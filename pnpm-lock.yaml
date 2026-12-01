@@ -9,12 +9,12 @@ importers:
   .:
     dependencies:
       '@projectwallace/css-parser':
-        specifier: ~0.19.1
-        version: 0.19.1
+        specifier: ~0.20.0
+        version: 0.20.0
     devDependencies:
       '@projectwallace/preset-oxlint':
-        specifier: ^0.0.11
-        version: 0.0.11(oxlint@1.95.0)
+        specifier: ^0.0.13
+        version: 0.0.13(oxlint@1.95.0)
       knip:
         specifier: ^6.42.1
         version: 6.48.0
@@ -552,12 +552,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@projectwallace/css-parser@0.19.1':
-    resolution: {integrity: sha512-Qtr51nlLcfE0nfR6fBtNvzdl/P+FI8hxrkOQ5xzVyb52ewoyYkDEX3zDyGYuZh5dnIZbdO0pG0I5CMiW2Y3mjg==}
+  '@projectwallace/css-parser@0.20.0':
+    resolution: {integrity: sha512-DACi18aYryfiiEs/orFYB+1aE9uPkq8DmwwOkrKZydbwqPnP0hUl+0xESnIfbld2p2zF23ufJNfBZyV3HQD0/g==}
     engines: {pnpm: '>=11.0.0'}
 
-  '@projectwallace/preset-oxlint@0.0.11':
-    resolution: {integrity: sha512-hdrtBKSD3ctKkrug54PfHCJPl0jPs6Uw7Rdl/ZVGvim52jYUXp0lj2fTjEP9GVO1Hy3K/dyXKAeEvaFF1TlC4w==}
+  '@projectwallace/preset-oxlint@0.0.13':
+    resolution: {integrity: sha512-aVyVp2j1qjZEtKKyok2a5WYnArG+Hw1yjL/W0k2Q4sMzUMyt7z9iEg6aR9Nc0gVpknRsZfFRQrKQrZyq5n4pbQ==}
     peerDependencies:
       oxlint: ^1.0.0
 
@@ -1710,9 +1710,9 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.95.0':
     optional: true
 
-  '@projectwallace/css-parser@0.19.1': {}
+  '@projectwallace/css-parser@0.20.0': {}
 
-  '@projectwallace/preset-oxlint@0.0.11(oxlint@1.95.0)':
+  '@projectwallace/preset-oxlint@0.0.13(oxlint@1.95.0)':
     dependencies:
       oxlint: 1.95.0
 
