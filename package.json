@@ -44,10 +44,10 @@
 		"precommit": "pnpm test --run && pnpm pnpm lint && pnpm check && pnpm knip"
 	},
 	"dependencies": {
-		"@projectwallace/css-parser": "~0.19.1"
+		"@projectwallace/css-parser": "~0.20.0"
 	},
 	"devDependencies": {
-		"@projectwallace/preset-oxlint": "^0.0.11",
+		"@projectwallace/preset-oxlint": "^0.0.13",
 		"knip": "^6.42.1",
 		"oxfmt": "^0.80.0",
 		"oxlint": "^1.89.0",
@@ -55,7 +55,7 @@
 		"tsdown": "^0.23.1",
 		"typescript": "7.0.2",
 		"vite": "^8.3.4",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	},
 	"engines": {
 		"node": ">=18.0.0",
