@@ -28,7 +28,7 @@ export type TreeNode = {
 function add_layer(root: TreeNode, path: string[], location?: Location): void {
 	let current = root
 
-	for (let name of path) {
+	for (const name of path) {
 		let child = current.children.find((c) => c.name === name)
 		if (!child) {
 			child = { name, is_anonymous: name.startsWith('__anonymous'), locations: [], children: [] }
@@ -51,9 +51,9 @@ function get_layer_names(name: string): string[] {
 
 // One entry per comma-separated group, e.g. `@layer a, b.c` -> [['a'], ['b', 'c']]
 function get_prelude_groups(node: CSSNode): string[][] {
-	let groups: string[][] = []
+	const groups: string[][] = []
 	if (is_atrule_prelude(node)) {
-		for (let child of node.children) {
+		for (const child of node.children) {
 			if (is_layer_name(child)) {
 				groups.push(get_layer_names(child.name))
 			}
@@ -72,10 +72,10 @@ function create_location(node: CSSNode): Location {
 }
 
 export function layer_tree_from_ast(ast: CSSNode): TreeNode[] {
-	let current_stack: string[] = []
+	const current_stack: string[] = []
 	// Stack length at each at-rule's enter, restored on leave
-	let saved_lengths: number[] = []
-	let root: TreeNode = { name: 'root', is_anonymous: false, locations: [], children: [] }
+	const saved_lengths: number[] = []
+	const root: TreeNode = { name: 'root', is_anonymous: false, locations: [], children: [] }
 	let anonymous_counter = 0
 
 	function get_anonymous_id(): string {
@@ -93,7 +93,7 @@ export function layer_tree_from_ast(ast: CSSNode): TreeNode[] {
 
 			if (str_equals('layer', node.name)) {
 				if (!node.has_prelude) {
-					let name = get_anonymous_id()
+					const name = get_anonymous_id()
 					current_stack.push(name)
 					add_layer(root, current_stack, create_location(node))
 				} else if (node.has_block) {
@@ -101,7 +101,7 @@ export function layer_tree_from_ast(ast: CSSNode): TreeNode[] {
 					current_stack.push(...get_prelude_groups(node.prelude).flat())
 					add_layer(root, current_stack, create_location(node))
 				} else {
-					for (let names of get_prelude_groups(node.prelude)) {
+					for (const names of get_prelude_groups(node.prelude)) {
 						add_layer(root, current_stack.concat(names), create_location(node))
 					}
 				}
@@ -113,15 +113,15 @@ export function layer_tree_from_ast(ast: CSSNode): TreeNode[] {
 				// @import url("foo.css") layer(test);
 				// OR
 				// @import url("foo.css") layer(test.nested);
-				for (let child of node.prelude.children) {
+				for (const child of node.prelude.children) {
 					if (is_function(child) && str_equals('layer', child.name)) {
 						// layer(name) is a Function with a LayerName child, layer() has no children
-						let layer = child.first_child
-						let names = layer && is_layer_name(layer) ? get_layer_names(layer.name) : []
-						let loc = create_location(node)
+						const layer = child.first_child
+						const names = layer && is_layer_name(layer) ? get_layer_names(layer.name) : []
+						const loc = create_location(node)
 						if (names.length > 0) {
 							// Every segment gets the location
-							for (let name of names) {
+							for (const name of names) {
 								current_stack.push(name)
 								add_layer(root, current_stack, loc)
 							}
@@ -150,7 +150,7 @@ export function layer_tree_from_ast(ast: CSSNode): TreeNode[] {
 }
 
 export function layer_tree(css: string): TreeNode[] {
-	let ast = parse(css, {
+	const ast = parse(css, {
 		parse_selectors: false,
 		parse_values: false,
 	})

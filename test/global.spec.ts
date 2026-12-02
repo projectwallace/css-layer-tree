@@ -10,7 +10,7 @@ test('handles CSS without layers', () => {
 })
 
 test('mixed imports and layers', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@import url("test.css") layer;
 		@import url("test.css") LAYER(test);
 		@layer anotherTest {
@@ -21,7 +21,7 @@ test('mixed imports and layers', () => {
 		/* anonymous @layer */
 		@layer {}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -65,13 +65,13 @@ test('mixed imports and layers', () => {
 })
 
 test('the fokus.dev boilerplate', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer core, third-party, components, utility;
 		@layer core.reset, core.tokens, core.base;
 		@layer third-party.imports, third-party.overrides;
 		@layer components.base, components.variations;
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: 'core',
 			is_anonymous: false,
@@ -146,7 +146,7 @@ test('the fokus.dev boilerplate', () => {
 })
 
 test('nerdy.dev', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer base.props {}
 		@layer base.normalize {}
 		@layer base.normalize {}
@@ -166,7 +166,7 @@ test('nerdy.dev', () => {
 
 		@layer overrides {}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: 'base',
 			is_anonymous: false,

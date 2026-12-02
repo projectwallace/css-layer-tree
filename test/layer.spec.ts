@@ -2,8 +2,8 @@ import { test, expect } from 'vitest'
 import { layer_tree } from '../src/index.ts'
 
 test('single anonymous layer without body', () => {
-	let actual = layer_tree('@layer;')
-	let expected = [
+	const actual = layer_tree('@layer;')
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -15,8 +15,8 @@ test('single anonymous layer without body', () => {
 })
 
 test('single anonymous layer with body', () => {
-	let actual = layer_tree('@layer {}')
-	let expected = [
+	const actual = layer_tree('@layer {}')
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -28,8 +28,8 @@ test('single anonymous layer with body', () => {
 })
 
 test('single named layer without body', () => {
-	let actual = layer_tree('@layer first;')
-	let expected = [
+	const actual = layer_tree('@layer first;')
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -41,8 +41,8 @@ test('single named layer without body', () => {
 })
 
 test('single named layer with body', () => {
-	let actual = layer_tree('@layer first {}')
-	let expected = [
+	const actual = layer_tree('@layer first {}')
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -54,8 +54,8 @@ test('single named layer with body', () => {
 })
 
 test('multiple named layers in one line', () => {
-	let actual = layer_tree(`@layer first, second;`)
-	let expected = [
+	const actual = layer_tree(`@layer first, second;`)
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -73,11 +73,11 @@ test('multiple named layers in one line', () => {
 })
 
 test('repeated use of the same layer name', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer first {}
 		@layer first {}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -92,7 +92,7 @@ test('repeated use of the same layer name', () => {
 })
 
 test('nested layers', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer first {
 			@layer second {
 				@layer third {}
@@ -101,7 +101,7 @@ test('nested layers', () => {
 			}
 		}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -133,12 +133,12 @@ test('nested layers', () => {
 })
 
 test('nested layers with anonymous layers', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer {
 			@layer {}
 		}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -157,11 +157,11 @@ test('nested layers with anonymous layers', () => {
 })
 
 test('consecutive anonymous layers', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer {}
 		@layer {}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -179,14 +179,14 @@ test('consecutive anonymous layers', () => {
 })
 
 test('nested layers with anonymous layers and duplicate names', () => {
-	let actual = layer_tree(`
+	const actual = layer_tree(`
 		@layer {
 			@layer first {}
 		}
 
 		@layer first {}
 	`)
-	let expected = [
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -211,8 +211,8 @@ test('nested layers with anonymous layers and duplicate names', () => {
 })
 
 test('uppercase @LAYER without body', () => {
-	let actual = layer_tree('@LAYER first;')
-	let expected = [
+	const actual = layer_tree('@LAYER first;')
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -224,8 +224,8 @@ test('uppercase @LAYER without body', () => {
 })
 
 test('uppercase @LAYER with body', () => {
-	let actual = layer_tree('@LAYER first { @LaYeR second {} }')
-	let expected = [
+	const actual = layer_tree('@LAYER first { @LaYeR second {} }')
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -244,8 +244,8 @@ test('uppercase @LAYER with body', () => {
 })
 
 test('uppercase anonymous @LAYER', () => {
-	let actual = layer_tree('@LAYER {}')
-	let expected = [
+	const actual = layer_tree('@LAYER {}')
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -257,8 +257,8 @@ test('uppercase anonymous @LAYER', () => {
 })
 
 test('comments are not part of layer names in a statement', () => {
-	let actual = layer_tree('@layer /* a */ first, /* b */ second;')
-	let expected = [
+	const actual = layer_tree('@layer /* a */ first, /* b */ second;')
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -276,8 +276,8 @@ test('comments are not part of layer names in a statement', () => {
 })
 
 test('comments are not part of layer names in a block', () => {
-	let actual = layer_tree('@layer /* a */ first {}')
-	let expected = [
+	const actual = layer_tree('@layer /* a */ first {}')
+	const expected = [
 		{
 			name: 'first',
 			is_anonymous: false,
@@ -289,8 +289,8 @@ test('comments are not part of layer names in a block', () => {
 })
 
 test('layer statement nested in a layer block declares sublayers', () => {
-	let actual = layer_tree('@layer a { @layer b, c; }')
-	let expected = [
+	const actual = layer_tree('@layer a { @layer b, c; }')
+	const expected = [
 		{
 			name: 'a',
 			is_anonymous: false,
@@ -316,9 +316,9 @@ test('layer statement nested in a layer block declares sublayers', () => {
 
 test('whitespace and empty segments in a layer name never end up in the tree', () => {
 	// Invalid CSS: the parser splits these into separate, clean layer names
-	let actual = layer_tree('@layer a . b, c..d;')
-	let loc = { line: 1, column: 1, start: 0, end: 19 }
-	let expected = ['a', 'b', 'c', 'd'].map((name) => ({
+	const actual = layer_tree('@layer a . b, c..d;')
+	const loc = { line: 1, column: 1, start: 0, end: 19 }
+	const expected = ['a', 'b', 'c', 'd'].map((name) => ({
 		name,
 		is_anonymous: false,
 		children: [],
@@ -328,8 +328,8 @@ test('whitespace and empty segments in a layer name never end up in the tree', (
 })
 
 test('escaped dot is part of the layer name', () => {
-	let actual = layer_tree('@layer a\\.b;')
-	let expected = [
+	const actual = layer_tree('@layer a\\.b;')
+	const expected = [
 		{
 			name: 'a\\.b',
 			is_anonymous: false,

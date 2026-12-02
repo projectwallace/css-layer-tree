@@ -2,8 +2,8 @@ import { test, expect } from 'vitest'
 import { layer_tree } from '../src/index.ts'
 
 test('@import url() layer', () => {
-	let actual = layer_tree('@import url("foo.css") layer;')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") layer;')
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -15,8 +15,8 @@ test('@import url() layer', () => {
 })
 
 test('@IMPORT url() layer', () => {
-	let actual = layer_tree('@IMPORT url("foo.css") layer;')
-	let expected = [
+	const actual = layer_tree('@IMPORT url("foo.css") layer;')
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -28,8 +28,8 @@ test('@IMPORT url() layer', () => {
 })
 
 test('@import url() LAYER', () => {
-	let actual = layer_tree('@import url("foo.css") LAYER;')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") LAYER;')
+	const expected = [
 		{
 			name: '__anonymous-1__',
 			is_anonymous: true,
@@ -41,8 +41,8 @@ test('@import url() LAYER', () => {
 })
 
 test('@import url() layer(named)', () => {
-	let actual = layer_tree('@import url("foo.css") layer(named);')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") layer(named);')
+	const expected = [
 		{
 			name: 'named',
 			is_anonymous: false,
@@ -54,8 +54,8 @@ test('@import url() layer(named)', () => {
 })
 
 test('@import url() LAYER(named)', () => {
-	let actual = layer_tree('@import url("foo.css") LAYER(named);')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") LAYER(named);')
+	const expected = [
 		{
 			name: 'named',
 			is_anonymous: false,
@@ -67,8 +67,8 @@ test('@import url() LAYER(named)', () => {
 })
 
 test('@import url() layer(named.nested)', () => {
-	let actual = layer_tree('@import url("foo.css") layer(named.nested);')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") layer(named.nested);')
+	const expected = [
 		{
 			name: 'named',
 			is_anonymous: false,
@@ -87,8 +87,8 @@ test('@import url() layer(named.nested)', () => {
 })
 
 test('@import url() layer(named.nested     )', () => {
-	let actual = layer_tree('@import url("foo.css") layer(named.nested     );')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") layer(named.nested     );')
+	const expected = [
 		{
 			name: 'named',
 			is_anonymous: false,
@@ -107,8 +107,8 @@ test('@import url() layer(named.nested     )', () => {
 })
 
 test('@import url() layer(/* test */named.nested     )', () => {
-	let actual = layer_tree('@import url("foo.css") layer(/* test */named.nested     );')
-	let expected = [
+	const actual = layer_tree('@import url("foo.css") layer(/* test */named.nested     );')
+	const expected = [
 		{
 			name: 'named',
 			is_anonymous: false,
@@ -128,8 +128,8 @@ test('@import url() layer(/* test */named.nested     )', () => {
 
 // Invalid CSS: the parser reads these as two names (`a` and `b`), only the first is used
 test('@import url() layer(a . b) uses only the first layer name', () => {
-	let actual = layer_tree('@import url(x) layer(a . b);')
-	let expected = [
+	const actual = layer_tree('@import url(x) layer(a . b);')
+	const expected = [
 		{
 			name: 'a',
 			is_anonymous: false,
@@ -141,8 +141,8 @@ test('@import url() layer(a . b) uses only the first layer name', () => {
 })
 
 test('@import url() layer(a..b) uses only the first layer name', () => {
-	let actual = layer_tree('@import url(x) layer(a..b);')
-	let expected = [
+	const actual = layer_tree('@import url(x) layer(a..b);')
+	const expected = [
 		{
 			name: 'a',
 			is_anonymous: false,
@@ -154,8 +154,8 @@ test('@import url() layer(a..b) uses only the first layer name', () => {
 })
 
 test('@import url() layer(a.) skips trailing empty segment', () => {
-	let actual = layer_tree('@import url(x) layer(a.);')
-	let expected = [
+	const actual = layer_tree('@import url(x) layer(a.);')
+	const expected = [
 		{
 			name: 'a',
 			is_anonymous: false,
@@ -167,8 +167,8 @@ test('@import url() layer(a.) skips trailing empty segment', () => {
 })
 
 test('@import url() layer(a\\.b) escaped dot is part of the layer name', () => {
-	let actual = layer_tree('@import url(x) layer(a\\.b);')
-	let expected = [
+	const actual = layer_tree('@import url(x) layer(a\\.b);')
+	const expected = [
 		{
 			name: 'a\\.b',
 			is_anonymous: false,
