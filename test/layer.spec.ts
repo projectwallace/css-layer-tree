@@ -314,17 +314,12 @@ test('layer statement nested in a layer block declares sublayers', () => {
 	expect(actual).toEqual(expected)
 })
 
-test('whitespace and empty segments in a layer name never end up in the tree', () => {
-	// Invalid CSS: the parser splits these into separate, clean layer names
-	const actual = layer_tree('@layer a . b, c..d;')
-	const loc = { line: 1, column: 1, start: 0, end: 19 }
-	const expected = ['a', 'b', 'c', 'd'].map((name) => ({
-		name,
-		is_anonymous: false,
-		children: [],
-		locations: [loc],
-	}))
-	expect(actual).toEqual(expected)
+test('ignores layer statements with whitespace or empty segments in a name', () => {
+	expect(layer_tree('@layer a . b, c..d;')).toEqual([])
+})
+
+test('ignores layer blocks with an invalid name, including their contents', () => {
+	expect(layer_tree('@layer a . b { @layer c; }')).toEqual([])
 })
 
 test('escaped dot is part of the layer name', () => {
