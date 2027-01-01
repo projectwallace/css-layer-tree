@@ -7,6 +7,7 @@ import {
 	is_atrule_prelude,
 	is_function,
 	str_equals,
+	SKIP,
 } from '@projectwallace/css-parser'
 
 export type Location = {
@@ -97,6 +98,10 @@ export function layer_tree_from_ast(ast: CSSNode): TreeNode[] {
 					current_stack.push(name)
 					add_layer(root, current_stack, create_location(node))
 				} else if (node.has_block) {
+					// An unparsable name invalidates the whole block, including nested layers
+					if (!is_atrule_prelude(node.prelude)) {
+						return SKIP
+					}
 					// @layer base.props {} has a single group: ['base', 'props']
 					current_stack.push(...get_prelude_groups(node.prelude).flat())
 					add_layer(root, current_stack, create_location(node))
